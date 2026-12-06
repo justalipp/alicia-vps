@@ -1,0 +1,57 @@
+{
+  "name": "Alicia-VPS",
+  "description": "Ubuntu 24.04 SSH + Node LTS + PM2 + Python 3. Set ROOT_PASSWORD. Mount volume di /root/bots agar bot & PM2 tetap ada setelah redeploy. Paid plan recommended (trial sering dibatasi Railway).",
+  "services": {
+    "alicia-vps": {
+      "name": "alicia-vps",
+      "source": {
+        "repo": "justalipp/alicia-vps"
+      },
+      "variables": {
+        "ROOT_PASSWORD": {
+          "isOptional": false,
+          "description": "Password root (wajib untuk login SSH, min. 8 karakter)"
+        },
+        "SERVER_HOSTNAME": {
+          "isOptional": true,
+          "defaultValue": "alicia-vps",
+          "description": "Nama server di prompt & banner"
+        },
+        "TZ": {
+          "isOptional": true,
+          "defaultValue": "Asia/Jakarta",
+          "description": "Timezone, contoh: Asia/Jakarta"
+        },
+        "SSH_USERNAME": {
+          "isOptional": true,
+          "description": "User tambahan (BUKAN root). Butuh SSH_PASSWORD."
+        },
+        "SSH_PASSWORD": {
+          "isOptional": true,
+          "description": "Password user tambahan"
+        },
+        "AUTHORIZED_KEYS": {
+          "isOptional": true,
+          "description": "SSH public key untuk root (satu key per baris)"
+        },
+        "DISABLE_PASSWORD_AUTH": {
+          "isOptional": true,
+          "description": "Isi 1 untuk login key-only (hanya aktif jika AUTHORIZED_KEYS terisi)"
+        },
+        "EXPORT_ENV": {
+          "isOptional": true,
+          "description": "Isi 1 agar variable Railway (mis. BOT_TOKEN) tersedia di sesi SSH & PM2"
+        },
+        "ALICIA_CHANNEL": {
+          "isOptional": true,
+          "description": "Teks/link channel yang tampil di banner SSH"
+        }
+      },
+      "networking": {
+        "tcpProxies": {
+          "22": {}
+        }
+      }
+    }
+  }
+}
